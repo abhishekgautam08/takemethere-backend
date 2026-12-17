@@ -8,6 +8,11 @@ import { paymentRouter } from './payment.routes.js';
 
 export const apiRouter = Router();
 
+apiRouter.use(['/auth', '/payment', '/trips'], (_req, res, next) => {
+  res.set('Cache-Control', 'private, no-store');
+  next();
+});
+
 apiRouter.use('/health', healthRouter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/payment', paymentRouter);
